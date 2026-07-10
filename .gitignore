@@ -1,0 +1,26 @@
+﻿# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.class
+
+# Environment/secrets
+.env
+.env.*
+
+# Build/test/tool cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE/OS noise
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated outputs (optional, keep if files are reproducible)
+output/
+*.log
