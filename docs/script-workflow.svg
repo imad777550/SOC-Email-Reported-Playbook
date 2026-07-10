@@ -1,306 +1,240 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1600" height="1400" viewBox="0 0 1600 1400"
-     xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-labelledby="wf-title">
-  <title id="wf-title">XDR User-Reported Email SOC Triage – Script Workflow</title>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="1450" viewBox="0 0 960 1450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wf-title">
+<title id="wf-title">XDR User-Reported Email SOC Triage - Script Workflow</title>
+<defs>
+  <linearGradient id="hdrG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e3a5f"/></linearGradient>
+  <linearGradient id="xdrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e40af"/></linearGradient>
+  <linearGradient id="vtG"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+  <linearGradient id="mxG"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+  <linearGradient id="geoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0891b2"/><stop offset="100%" stop-color="#0e7490"/></linearGradient>
+  <linearGradient id="rdapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient>
+  <linearGradient id="scG"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+  <linearGradient id="bgG"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0f4ff"/><stop offset="100%" stop-color="#e8f0fe"/></linearGradient>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  <filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000022"/></filter>
+  <style>
+    .H  { font: 700 26px Segoe UI,Arial,sans-serif; fill:#fff }
+    .Hs { font: 400 13px Segoe UI,Arial,sans-serif; fill:#94a3b8 }
+    .BH { font: 700 14px Segoe UI,Arial,sans-serif; fill:#fff }
+    .MW { font: 400 12px Consolas,monospace; fill:#e2e8f0 }
+    .LW { font: 700 12px Segoe UI,Arial,sans-serif; fill:#fff }
+    .SC { font: 700 20px Segoe UI,Arial,sans-serif; fill:#f1f5f9 }
+    .SH { font: 700 15px Segoe UI,Arial,sans-serif }
+    .N  { font: 400 11px Segoe UI,Arial,sans-serif; fill:#475569 }
+    .SL { font: 600 13px Segoe UI,Arial,sans-serif; fill:#0f172a }
+    .T  { font: 700 11px Segoe UI,Arial,sans-serif; fill:#1e293b }
+  </style>
+</defs>
 
-  <!-- ===== DEFS ===== -->
-  <defs>
-    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%"   stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e3a5f"/>
-    </linearGradient>
-    <linearGradient id="xdrGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="100%" stop-color="#1e40af"/>
-    </linearGradient>
-    <linearGradient id="vtGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
-    </linearGradient>
-    <linearGradient id="mxGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#0369a1"/>
-    </linearGradient>
-    <linearGradient id="geoGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0891b2"/>
-      <stop offset="100%" stop-color="#0e7490"/>
-    </linearGradient>
-    <linearGradient id="rdapGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#4f46e5"/>
-    </linearGradient>
-    <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0f4ff"/>
-      <stop offset="100%" stop-color="#e8f0fe"/>
-    </linearGradient>
-    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
-    </marker>
-    <marker id="arrowWhite" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
-    </marker>
-    <style>
-      .hdr    { font: 700 36px 'Segoe UI',Arial,sans-serif; fill:#ffffff; }
-      .hdrSub { font: 400 15px 'Segoe UI',Arial,sans-serif; fill:#94a3b8; }
-      .boxHdr { font: 700 15px 'Segoe UI',Arial,sans-serif; fill:#ffffff; }
-      .boxSub { font: 400 12px 'Segoe UI',Arial,sans-serif; fill:#e0f2fe; }
-      .tag    { font: 700 11px 'Segoe UI',Arial,sans-serif; fill:#1e293b; }
-      .mono   { font: 400 12px 'Consolas','Courier New',monospace; fill:#1e293b; }
-      .monoW  { font: 400 12px 'Consolas','Courier New',monospace; fill:#e2e8f0; }
-      .label  { font: 600 13px 'Segoe UI',Arial,sans-serif; fill:#1e293b; }
-      .labelW { font: 700 13px 'Segoe UI',Arial,sans-serif; fill:#ffffff; }
-      .scoreH { font: 700 22px 'Segoe UI',Arial,sans-serif; fill:#f1f5f9; }
-      .sevH   { font: 700 18px 'Segoe UI',Arial,sans-serif; }
-      .note   { font: 400 11px 'Segoe UI',Arial,sans-serif; fill:#475569; }
-    </style>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#00000022"/>
-    </filter>
-  </defs>
+<!-- BG -->
+<rect width="960" height="1450" fill="url(#bgG)"/>
 
-  <!-- BACKGROUND -->
-  <rect x="0" y="0" width="1600" height="1400" fill="url(#bgGrad)"/>
+<!-- HEADER -->
+<rect width="960" height="84" fill="url(#hdrG)"/>
+<text x="28" y="50" class="H">XDR User-Reported Email SOC Triage &#x2014; Script Workflow</text>
+<text x="28" y="71" class="Hs">How the Python tool processes every reported email: from XDR alert pull to scored Excel output</text>
 
-  <!-- ===== HEADER ===== -->
-  <rect x="0" y="0" width="1600" height="110" fill="url(#headerGrad)"/>
-  <text x="50" y="66" class="hdr">XDR User-Reported Email SOC Triage — Script Workflow</text>
-  <text x="50" y="92" class="hdrSub">How the Python tool processes every reported email from alert pull to scored Excel output</text>
+<!-- STEP LABELS -->
+<text x="10" y="170" transform="rotate(-90,10,170)" class="N" text-anchor="middle">STEP 1</text>
+<text x="10" y="450" transform="rotate(-90,10,450)" class="N" text-anchor="middle">STEP 2</text>
+<text x="10" y="864" transform="rotate(-90,10,864)" class="N" text-anchor="middle">STEP 3</text>
+<text x="10" y="1165" transform="rotate(-90,10,1165)" class="N" text-anchor="middle">STEP 4</text>
+<text x="10" y="1328" transform="rotate(-90,10,1328)" class="N" text-anchor="middle">STEP 5</text>
 
-  <!-- ===== STEP LABELS (left rail) ===== -->
-  <text x="22" y="192"  transform="rotate(-90,22,192)" class="note" text-anchor="middle">STEP 1</text>
-  <text x="22" y="430"  transform="rotate(-90,22,430)"  class="note" text-anchor="middle">STEP 2</text>
-  <text x="22" y="720"  transform="rotate(-90,22,720)"  class="note" text-anchor="middle">STEP 3</text>
-  <text x="22" y="1102" transform="rotate(-90,22,1102)" class="note" text-anchor="middle">STEP 4</text>
-  <text x="22" y="1274" transform="rotate(-90,22,1274)" class="note" text-anchor="middle">STEP 5</text>
+<!-- STEP 1: XDR INPUT -->
+<rect x="20" y="88" width="920" height="162" rx="12" fill="url(#xdrG)" filter="url(#sh)"/>
+<text x="38" y="116" class="BH">&#x2460; DATA COLLECTION &#x2014; Microsoft XDR Advanced Hunting (KQL)</text>
+<text x="38" y="134" class="MW" font-size="11">Authenticated via Entra App Registration (client_credentials &#x2192; OAuth2 Bearer token)</text>
 
-  <!-- ===== STEP 1: XDR INPUT ===== -->
-  <rect x="50" y="135" width="1500" height="130" rx="14" fill="url(#xdrGrad)" filter="url(#shadow)"/>
-  <text x="80" y="173" class="boxHdr">① DATA COLLECTION — Microsoft XDR Advanced Hunting (KQL)</text>
-  <text x="80" y="196" class="boxSub">Authenticated via Entra App Registration (client_credentials → OAuth2 Bearer token)</text>
+<rect x="25"  y="147" width="178" height="42" rx="7" fill="#ffffff22"/>
+<text x="35"  y="165" class="LW">SecurityAlert</text>
+<text x="35"  y="182" class="MW">OATP &#xB7; phish/junk alerts</text>
 
-  <!-- KQL tables pills -->
-  <rect x="80"  y="210" width="195" height="40" rx="8" fill="#ffffff22"/>
-  <text x="92"  y="229" class="labelW">SecurityAlert</text>
-  <text x="92"  y="244" class="monoW">OATP · phish/junk alerts</text>
+<rect x="211" y="147" width="200" height="42" rx="7" fill="#ffffff22"/>
+<text x="221" y="165" class="LW">EmailAttachmentInfo</text>
+<text x="221" y="182" class="MW">FileName &#xB7; SHA256 hashes</text>
 
-  <rect x="290" y="210" width="195" height="40" rx="8" fill="#ffffff22"/>
-  <text x="302" y="229" class="labelW">EmailAttachmentInfo</text>
-  <text x="302" y="244" class="monoW">FileName, SHA256 hashes</text>
+<rect x="419" y="147" width="155" height="42" rx="7" fill="#ffffff22"/>
+<text x="429" y="165" class="LW">EmailUrlInfo</text>
+<text x="429" y="182" class="MW">Embedded URLs</text>
 
-  <rect x="500" y="210" width="160" height="40" rx="8" fill="#ffffff22"/>
-  <text x="512" y="229" class="labelW">EmailUrlInfo</text>
-  <text x="512" y="244" class="monoW">Embedded URLs</text>
+<rect x="582" y="147" width="178" height="42" rx="7" fill="#ffffff22"/>
+<text x="592" y="165" class="LW">CampaignInfo</text>
+<text x="592" y="182" class="MW">Campaign correlation (30d)</text>
 
-  <rect x="675" y="210" width="170" height="40" rx="8" fill="#ffffff22"/>
-  <text x="687" y="229" class="labelW">CampaignInfo</text>
-  <text x="687" y="244" class="monoW">Campaign correlation (30d)</text>
+<rect x="768" y="147" width="172" height="42" rx="7" fill="#ffffff22"/>
+<text x="778" y="165" class="LW">Mailbox reporters</text>
+<text x="778" y="182" class="MW">Who reported the email</text>
 
-  <rect x="860" y="210" width="200" height="40" rx="8" fill="#ffffff22"/>
-  <text x="872" y="229" class="labelW">Mailbox (reporters)</text>
-  <text x="872" y="244" class="monoW">Who reported the email</text>
+<text x="28" y="225" class="MW" font-size="11">&#x2192; Extracted per email: Subject &#xB7; Sender (P1/P2) &#xB7; SenderIP &#xB7; NetworkMessageId &#xB7; Hashes &#xB7; URLs &#xB7; Campaign</text>
 
-  <!-- Extracted fields -->
-  <text x="1095" y="226" class="note" fill="#c7d2fe">Extracted per email:</text>
-  <text x="1095" y="244" class="monoW" font-size="11">Subject · Sender (P1/P2) · SenderIP</text>
-  <text x="1095" y="258" class="monoW" font-size="11">NetworkMessageId · Reporters · Hashes · URLs · Campaign</text>
+<!-- Arrow 1->2 -->
+<line x1="480" y1="252" x2="480" y2="280" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
+<text x="490" y="271" class="N">parallel enrichment</text>
 
-  <!-- Arrow STEP1 → STEP2 -->
-  <line x1="800" y1="265" x2="800" y2="298" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <text x="810" y="287" class="note">parallel enrichment</text>
+<!-- STEP 2: ENRICHMENT -->
+<rect x="20" y="284" width="920" height="326" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
+<text x="38" y="308" class="SL" font-size="14" font-weight="700">&#x2461; ENRICHMENT &#x2014; 4 External Sources (concurrent, rate-limited)</text>
 
-  <!-- ===== STEP 2: ENRICHMENT ===== -->
-  <rect x="50" y="302" width="1500" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
-  <text x="80" y="330" class="label" font-size="16" font-weight="700" fill="#0f172a">② ENRICHMENT — 4 External Sources (concurrent, rate-limited)</text>
+<rect x="28" y="318" width="446" height="128" rx="10" fill="url(#vtG)" filter="url(#sh)"/>
+<text x="44" y="340" class="BH">VirusTotal API</text>
+<text x="44" y="357" class="MW">&#x2192; Sender IP reputation</text>
+<text x="44" y="373" class="MW">&#x2192; Sender domain reputation</text>
+<text x="44" y="389" class="MW">&#x2192; Attachment SHA256 hash + malware family</text>
+<text x="44" y="405" class="MW">&#x2192; Embedded URL reputation</text>
+<rect x="44" y="414" width="175" height="20" rx="5" fill="#1e3a8a"/>
+<text x="50" y="428" class="T" fill="#bfdbfe">Rate: 4 calls/min (free tier)</text>
 
-  <!-- VT box -->
-  <rect x="70"  y="345" width="370" height="155" rx="12" fill="url(#vtGrad)" filter="url(#shadow)"/>
-  <text x="90"  y="372" class="boxHdr">VirusTotal API</text>
-  <text x="90"  y="390" class="monoW">→ Sender IP reputation</text>
-  <text x="90"  y="408" class="monoW">→ Sender domain reputation</text>
-  <text x="90"  y="426" class="monoW">→ Attachment SHA256 hash</text>
-  <text x="90"  y="444" class="monoW">→ Embedded URL reputation</text>
-  <rect x="90"  y="458" width="155" height="28" rx="6" fill="#1e3a8a"/>
-  <text x="98"  y="477" class="tag" fill="#bfdbfe">Rate: 4 calls/min (free)</text>
-  <text x="265" y="477" class="tag" fill="#bfdbfe">+ malware family</text>
+<rect x="484" y="318" width="446" height="128" rx="10" fill="url(#mxG)" filter="url(#sh)"/>
+<text x="500" y="340" class="BH">MXToolbox API</text>
+<text x="500" y="357" class="MW">&#x2192; DMARC check (pass / fail)</text>
+<text x="500" y="373" class="MW">&#x2192; SPF check (pass / fail)</text>
+<rect x="500" y="414" width="148" height="20" rx="5" fill="#075985"/>
+<text x="506" y="428" class="T" fill="#bae6fd">Rate: 10 calls/min</text>
 
-  <!-- MXToolbox box -->
-  <rect x="460" y="345" width="280" height="155" rx="12" fill="url(#mxGrad)" filter="url(#shadow)"/>
-  <text x="480" y="372" class="boxHdr">MXToolbox API</text>
-  <text x="480" y="390" class="monoW">→ DMARC check (pass/fail)</text>
-  <text x="480" y="408" class="monoW">→ SPF check (pass/fail)</text>
-  <rect x="480" y="458" width="155" height="28" rx="6" fill="#075985"/>
-  <text x="488" y="477" class="tag" fill="#bae6fd">Rate: 10 calls/min</text>
+<rect x="28" y="456" width="446" height="128" rx="10" fill="url(#geoG)" filter="url(#sh)"/>
+<text x="44" y="478" class="BH">ip-api.com (no key required)</text>
+<text x="44" y="495" class="MW">&#x2192; Country &amp; country code</text>
+<text x="44" y="511" class="MW">&#x2192; ASN / ISP / Organisation</text>
+<text x="44" y="527" class="MW">&#x2192; High-risk country flag (RU, KP, IR, CN&#x2026;)</text>
+<text x="44" y="543" class="MW">&#x2192; Hosting / VPN / proxy detection</text>
+<rect x="44" y="552" width="148" height="20" rx="5" fill="#164e63"/>
+<text x="50" y="566" class="T" fill="#a5f3fc">Rate: 40 calls/min</text>
 
-  <!-- ip-api box -->
-  <rect x="760" y="345" width="310" height="155" rx="12" fill="url(#geoGrad)" filter="url(#shadow)"/>
-  <text x="780" y="372" class="boxHdr">ip-api.com (no key)</text>
-  <text x="780" y="390" class="monoW">→ Country &amp; country code</text>
-  <text x="780" y="408" class="monoW">→ ASN / ISP / Org</text>
-  <text x="780" y="426" class="monoW">→ High-risk country flag</text>
-  <text x="780" y="444" class="monoW">→ Hosting / VPN / proxy flag</text>
-  <rect x="780" y="458" width="155" height="28" rx="6" fill="#164e63"/>
-  <text x="788" y="477" class="tag" fill="#a5f3fc">Rate: 40 calls/min</text>
+<rect x="484" y="456" width="446" height="128" rx="10" fill="url(#rdapG)" filter="url(#sh)"/>
+<text x="500" y="478" class="BH">RDAP &#x2014; rdap.org (no key required)</text>
+<text x="500" y="495" class="MW">&#x2192; Sender domain registration date</text>
+<text x="500" y="511" class="MW">&#x2192; Domain age in days</text>
+<text x="500" y="527" class="MW">&#x2192; Flags domain if &lt; 30 days old</text>
+<rect x="500" y="552" width="148" height="20" rx="5" fill="#312e81"/>
+<text x="506" y="566" class="T" fill="#c7d2fe">Rate: 20 calls/min</text>
 
-  <!-- RDAP box -->
-  <rect x="1090" y="345" width="270" height="155" rx="12" fill="url(#rdapGrad)" filter="url(#shadow)"/>
-  <text x="1110" y="372" class="boxHdr">RDAP (rdap.org, no key)</text>
-  <text x="1110" y="390" class="monoW">→ Sender domain registration</text>
-  <text x="1110" y="408" class="monoW">    date → age in days</text>
-  <text x="1110" y="426" class="monoW">→ Flag if &lt; 30 days old</text>
-  <rect x="1110" y="458" width="155" height="28" rx="6" fill="#312e81"/>
-  <text x="1118" y="477" class="tag" fill="#c7d2fe">Rate: 20 calls/min</text>
+<!-- Arrow 2->3 -->
+<line x1="480" y1="612" x2="480" y2="640" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
+<text x="490" y="631" class="N">all results fed into scoring engine</text>
 
-  <!-- Arrow STEP2 → STEP3 -->
-  <line x1="800" y1="522" x2="800" y2="556" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-  <text x="810" y="545" class="note">all results fed into scoring engine</text>
+<!-- STEP 3: SCORING -->
+<rect x="20" y="644" width="920" height="447" rx="12" fill="url(#scG)" filter="url(#sh)"/>
+<text x="38" y="672" class="SC">&#x2462; SEVERITY SCORING ENGINE &#x2014; Weighted Additive Model</text>
+<text x="38" y="691" class="MW">Score = sum of all triggered signals below  &#x2192;  mapped to a severity label</text>
 
-  <!-- ===== STEP 3: SCORING ===== -->
-  <rect x="50" y="560" width="1500" height="460" rx="14" fill="url(#scoreGrad)" filter="url(#shadow)"/>
-  <text x="80" y="596" class="scoreH">③ SEVERITY SCORING ENGINE — Weighted Additive Model</text>
-  <text x="80" y="618" class="monoW" font-size="13">Score = sum of all triggered signals below   →   mapped to a severity label</text>
+<rect x="28" y="699" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="717" class="LW">Signal / Indicator</text>
+<text x="560" y="717" class="LW">Source</text>
+<text x="860" y="717" class="LW" text-anchor="middle">Score</text>
 
-  <!-- Score grid header (full width) -->
-  <rect x="70" y="630" width="1460" height="30" rx="0" fill="#1e293b"/>
-  <text x="80"  y="650" class="labelW">Signal / Indicator</text>
-  <text x="830" y="650" class="labelW">Source</text>
-  <text x="1350" y="650" class="labelW" text-anchor="middle">Score Added</text>
+<rect x="28" y="725" width="900" height="26" fill="#0f172a"/>
+<text x="38"  y="743" class="MW">DMARC fail</text>
+<text x="560" y="743" class="MW">MXToolbox</text>
+<rect x="808" y="728" width="104" height="20" rx="5" fill="#dc2626"/>
+<text x="860" y="743" class="T" fill="#fff" text-anchor="middle">+ 20</text>
 
-  <!-- row 1 -->
-  <rect x="70" y="660" width="1460" height="26" rx="0" fill="#0f172a"/>
-  <text x="80"  y="678" class="monoW">DMARC fail</text>
-  <text x="830" y="678" class="monoW">MXToolbox</text>
-  <rect x="1290" y="663" width="120" height="20" rx="6" fill="#dc2626"/>
-  <text x="1350" y="678" class="tag" fill="#fff" text-anchor="middle">+ 20</text>
+<rect x="28" y="751" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="769" class="MW">SPF fail</text>
+<text x="560" y="769" class="MW">MXToolbox</text>
+<rect x="808" y="754" width="104" height="20" rx="5" fill="#dc2626"/>
+<text x="860" y="769" class="T" fill="#fff" text-anchor="middle">+ 15</text>
 
-  <!-- row 2 -->
-  <rect x="70" y="686" width="1460" height="26" rx="0" fill="#1e293b"/>
-  <text x="80"  y="704" class="monoW">SPF fail</text>
-  <text x="830" y="704" class="monoW">MXToolbox</text>
-  <rect x="1290" y="689" width="120" height="20" rx="6" fill="#dc2626"/>
-  <text x="1350" y="704" class="tag" fill="#fff" text-anchor="middle">+ 15</text>
+<rect x="28" y="777" width="900" height="26" fill="#0f172a"/>
+<text x="38"  y="795" class="MW">Malicious sender IP</text>
+<text x="560" y="795" class="MW">VirusTotal</text>
+<rect x="808" y="780" width="104" height="20" rx="5" fill="#b91c1c"/>
+<text x="860" y="795" class="T" fill="#fff" text-anchor="middle">+ 40</text>
 
-  <!-- row 3 -->
-  <rect x="70" y="712" width="1460" height="26" rx="0" fill="#0f172a"/>
-  <text x="80"  y="730" class="monoW">Malicious sender IP</text>
-  <text x="830" y="730" class="monoW">VirusTotal</text>
-  <rect x="1290" y="715" width="120" height="20" rx="6" fill="#b91c1c"/>
-  <text x="1350" y="730" class="tag" fill="#fff" text-anchor="middle">+ 40</text>
+<rect x="28" y="803" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="821" class="MW">Malicious attachment hash</text>
+<text x="560" y="821" class="MW">VirusTotal</text>
+<rect x="808" y="806" width="104" height="20" rx="5" fill="#7f1d1d"/>
+<text x="860" y="821" class="T" fill="#fff" text-anchor="middle">+ 50</text>
 
-  <!-- row 4 -->
-  <rect x="70" y="738" width="1460" height="26" rx="0" fill="#1e293b"/>
-  <text x="80"  y="756" class="monoW">Malicious attachment hash</text>
-  <text x="830" y="756" class="monoW">VirusTotal</text>
-  <rect x="1290" y="741" width="120" height="20" rx="6" fill="#7f1d1d"/>
-  <text x="1350" y="756" class="tag" fill="#fff" text-anchor="middle">+ 50</text>
+<rect x="28" y="829" width="900" height="26" fill="#0f172a"/>
+<text x="38"  y="847" class="MW">Malicious URL</text>
+<text x="560" y="847" class="MW">VirusTotal</text>
+<rect x="808" y="832" width="104" height="20" rx="5" fill="#b91c1c"/>
+<text x="860" y="847" class="T" fill="#fff" text-anchor="middle">+ 40</text>
 
-  <!-- row 5 -->
-  <rect x="70" y="764" width="1460" height="26" rx="0" fill="#0f172a"/>
-  <text x="80"  y="782" class="monoW">Malicious URL</text>
-  <text x="830" y="782" class="monoW">VirusTotal</text>
-  <rect x="1290" y="767" width="120" height="20" rx="6" fill="#b91c1c"/>
-  <text x="1350" y="782" class="tag" fill="#fff" text-anchor="middle">+ 40</text>
+<rect x="28" y="855" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="873" class="MW">Malicious sender domain</text>
+<text x="560" y="873" class="MW">VirusTotal</text>
+<rect x="808" y="858" width="104" height="20" rx="5" fill="#b91c1c"/>
+<text x="860" y="873" class="T" fill="#fff" text-anchor="middle">+ 35</text>
 
-  <!-- row 6 -->
-  <rect x="70" y="790" width="1460" height="26" rx="0" fill="#1e293b"/>
-  <text x="80"  y="808" class="monoW">Malicious sender domain</text>
-  <text x="830" y="808" class="monoW">VirusTotal</text>
-  <rect x="1290" y="793" width="120" height="20" rx="6" fill="#b91c1c"/>
-  <text x="1350" y="808" class="tag" fill="#fff" text-anchor="middle">+ 35</text>
+<rect x="28" y="881" width="900" height="26" fill="#0f172a"/>
+<text x="38"  y="899" class="MW">Campaign match (CampaignInfo)</text>
+<text x="560" y="899" class="MW">Microsoft XDR</text>
+<rect x="808" y="884" width="104" height="20" rx="5" fill="#ea580c"/>
+<text x="860" y="899" class="T" fill="#fff" text-anchor="middle">+ 30</text>
 
-  <!-- row 7 -->
-  <rect x="70" y="816" width="1460" height="26" rx="0" fill="#0f172a"/>
-  <text x="80"  y="834" class="monoW">Campaign match (CampaignInfo)</text>
-  <text x="830" y="834" class="monoW">Microsoft XDR</text>
-  <rect x="1290" y="819" width="120" height="20" rx="6" fill="#ea580c"/>
-  <text x="1350" y="834" class="tag" fill="#fff" text-anchor="middle">+ 30</text>
+<rect x="28" y="907" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="925" class="MW">Domain age &lt; 30 days (newly registered)</text>
+<text x="560" y="925" class="MW">RDAP</text>
+<rect x="808" y="910" width="104" height="20" rx="5" fill="#ca8a04"/>
+<text x="860" y="925" class="T" fill="#fff" text-anchor="middle">+ 25</text>
 
-  <!-- row 8 -->
-  <rect x="70" y="842" width="1460" height="26" rx="0" fill="#1e293b"/>
-  <text x="80"  y="860" class="monoW">Domain age &lt; 30 days (newly registered)</text>
-  <text x="830" y="860" class="monoW">RDAP</text>
-  <rect x="1290" y="845" width="120" height="20" rx="6" fill="#ca8a04"/>
-  <text x="1350" y="860" class="tag" fill="#fff" text-anchor="middle">+ 25</text>
+<rect x="28" y="933" width="900" height="26" fill="#0f172a"/>
+<text x="38"  y="951" class="MW">Risky attachment type (exe, js, vbs, iso&#x2026;)</text>
+<text x="560" y="951" class="MW">Extension analysis</text>
+<rect x="808" y="936" width="104" height="20" rx="5" fill="#ca8a04"/>
+<text x="860" y="951" class="T" fill="#fff" text-anchor="middle">+ 20</text>
 
-  <!-- row 9 -->
-  <rect x="70" y="868" width="1460" height="26" rx="0" fill="#0f172a"/>
-  <text x="80"  y="886" class="monoW">Risky attachment type (exe, js, vbs, iso…)</text>
-  <text x="830" y="886" class="monoW">Extension analysis</text>
-  <rect x="1290" y="871" width="120" height="20" rx="6" fill="#ca8a04"/>
-  <text x="1350" y="886" class="tag" fill="#fff" text-anchor="middle">+ 20</text>
+<rect x="28" y="959" width="900" height="26" fill="#1e293b"/>
+<text x="38"  y="977" class="MW">Per additional reporter (&#xD7; N users)</text>
+<text x="560" y="977" class="MW">Mailbox reporters</text>
+<rect x="808" y="962" width="104" height="20" rx="5" fill="#4f46e5"/>
+<text x="860" y="977" class="T" fill="#fff" text-anchor="middle">+10 each</text>
 
-  <!-- row 10 -->
-  <rect x="70" y="894" width="1460" height="26" rx="0" fill="#1e293b"/>
-  <text x="80"  y="912" class="monoW">Per additional reporter (x N users)</text>
-  <text x="830" y="912" class="monoW">Mailbox reporters</text>
-  <rect x="1290" y="897" width="120" height="20" rx="6" fill="#4f46e5"/>
-  <text x="1350" y="912" class="tag" fill="#fff" text-anchor="middle">+ 10 each</text>
+<rect x="28"  y="993" width="215" height="50" rx="7" fill="#7f1d1d"/>
+<text x="40"  y="1013" class="SH" fill="#fca5a5">CRITICAL  &#x2265; 90</text>
+<text x="40"  y="1033" class="MW" font-size="11">Block &amp; Purge immediately</text>
+<rect x="253" y="993" width="215" height="50" rx="7" fill="#92400e"/>
+<text x="265" y="1013" class="SH" fill="#fcd34d">HIGH  60&#x2013;89</text>
+<text x="265" y="1033" class="MW" font-size="11">Investigate</text>
+<rect x="478" y="993" width="215" height="50" rx="7" fill="#713f12"/>
+<text x="490" y="1013" class="SH" fill="#fde68a">MEDIUM  30&#x2013;59</text>
+<text x="490" y="1033" class="MW" font-size="11">Monitor</text>
+<rect x="703" y="993" width="225" height="50" rx="7" fill="#14532d"/>
+<text x="715" y="1013" class="SH" fill="#86efac">LOW  0&#x2013;29</text>
+<text x="715" y="1033" class="MW" font-size="11">Close &#x2013; Benign</text>
 
-  <!-- Severity thresholds — 4 horizontal boxes -->
-  <rect x="70"  y="930" width="355" height="56" rx="8" fill="#7f1d1d"/>
-  <text x="88"  y="953" class="sevH" fill="#fca5a5">CRITICAL</text>
-  <text x="88"  y="974" class="monoW" font-size="12">Score ≥ 90  →  Block &amp; Purge immediately</text>
+<rect x="28" y="1052" width="900" height="18" rx="4" fill="#1e3b5f"/>
+<text x="38" y="1065" class="N" fill="#93c5fd">Also detected: repeat sender &#xB7; repeat IP &#xB7; subject clustering (mass-phish) &#xB7; reporter spread analysis</text>
 
-  <rect x="445" y="930" width="355" height="56" rx="8" fill="#92400e"/>
-  <text x="463" y="953" class="sevH" fill="#fcd34d">HIGH</text>
-  <text x="463" y="974" class="monoW" font-size="12">Score 60–89  →  Investigate</text>
+<!-- Arrow 3->4 -->
+<line x1="480" y1="1093" x2="480" y2="1121" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
 
-  <rect x="820" y="930" width="355" height="56" rx="8" fill="#713f12"/>
-  <text x="838" y="953" class="sevH" fill="#fde68a">MEDIUM</text>
-  <text x="838" y="974" class="monoW" font-size="12">Score 30–59  →  Monitor</text>
+<!-- STEP 4: TRIAGE -->
+<rect x="20" y="1125" width="920" height="90" rx="12" fill="#1e293b" filter="url(#sh)"/>
+<text x="38" y="1152" class="SC" font-size="17">&#x2463; TRIAGE DECISION &#x2014; per email</text>
+<text x="38" y="1173" class="MW">Severity label  +  Recommended_Action  +  Triage_Status  +  Repeat_Sender flag  +  Subject_Cluster flag</text>
+<text x="38" y="1191" class="MW">All fields appended to the enriched row alongside raw enrichment data from every source</text>
 
-  <rect x="1195" y="930" width="335" height="56" rx="8" fill="#14532d"/>
-  <text x="1213" y="953" class="sevH" fill="#86efac">LOW</text>
-  <text x="1213" y="974" class="monoW" font-size="12">Score 0–29  →  Close – Benign</text>
+<!-- Arrow 4->5 -->
+<line x1="480" y1="1217" x2="480" y2="1245" stroke="#2563eb" stroke-width="3" marker-end="url(#arr)"/>
 
-  <!-- Pattern detection note -->
-  <rect x="70" y="998" width="1460" height="18" rx="4" fill="#1e3b5f"/>
-  <text x="80" y="1011" class="note" fill="#93c5fd">Also detected: repeat sender · repeat IP · subject clustering · reporter spread</text>
+<!-- STEP 5: OUTPUT -->
+<rect x="20" y="1249" width="920" height="168" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2" filter="url(#sh)"/>
+<text x="38" y="1275" class="SL" font-size="14" font-weight="700" fill="#14532d">&#x2464; OUTPUT &#x2014; Excel Workbook  (user_reported_emails_YYYYMMDD_HHMMSS.xlsx)</text>
 
-  <!-- Arrow STEP3 → STEP4 -->
-  <line x1="800" y1="1022" x2="800" y2="1052" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+<rect x="28"  y="1286" width="286" height="112" rx="8" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+<text x="42"  y="1308" class="SL" fill="#14532d">Sheet 1 &#xB7; Summary</text>
+<text x="42"  y="1328" class="N">SOC KPI counters</text>
+<text x="42"  y="1344" class="N">Total &#xB7; Critical / High / Medium / Low counts</text>
+<text x="42"  y="1360" class="N">Top senders &#xB7; Top IPs &#xB7; Campaign list</text>
+<text x="42"  y="1376" class="N">Analyst review snapshot</text>
 
-  <!-- ===== STEP 4: TRIAGE DECISION ===== -->
-  <rect x="50" y="1056" width="1500" height="100" rx="14" fill="#1e293b" filter="url(#shadow)"/>
-  <text x="80" y="1088" class="scoreH" font-size="18">④ TRIAGE DECISION — per email</text>
-  <text x="80" y="1112" class="monoW">Severity label  +  Recommended_Action  +  Triage_Status  +  Repeat_Sender flag  +  Subject_Cluster flag</text>
-  <text x="80" y="1130" class="monoW">All fields written into the enriched row alongside raw enrichment data from every source</text>
+<rect x="328" y="1286" width="302" height="112" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+<text x="342" y="1308" class="SL" fill="#1e3a8a">Sheet 2 &#xB7; Reported Emails</text>
+<text x="342" y="1328" class="N">Full enriched dataset (all XDR + enrichment fields)</text>
+<text x="342" y="1344" class="N">Conditional formatting on verdict cells</text>
+<text x="342" y="1360" class="N">Clickable VirusTotal hyperlinks</text>
+<text x="342" y="1376" class="N">Colour-coded verdict cells</text>
 
-  <!-- Arrow STEP4 → STEP5 -->
-  <line x1="800" y1="1156" x2="800" y2="1190" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
+<rect x="644" y="1286" width="296" height="112" rx="8" fill="#fef9c3" stroke="#facc15" stroke-width="2"/>
+<text x="658" y="1308" class="SL" fill="#713f12">Sheet 3 &#xB7; SOC Action View</text>
+<text x="658" y="1328" class="N">Full-row severity colour fill</text>
+<text x="658" y="1344" class="N">Red = Critical / High</text>
+<text x="658" y="1360" class="N">Orange = Medium &#xB7; Yellow = Low</text>
+<text x="658" y="1376" class="N">Recommended action column</text>
 
-  <!-- ===== STEP 5: OUTPUT ===== -->
-  <rect x="50" y="1194" width="1500" height="168" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2" filter="url(#shadow)"/>
-  <text x="80" y="1226" class="label" font-size="16" font-weight="700" fill="#14532d">⑤ OUTPUT — Excel Workbook   (user_reported_emails_YYYYMMDD_HHMMSS.xlsx)</text>
-
-  <!-- Sheet 1 -->
-  <rect x="80"  y="1240" width="440" height="100" rx="10" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
-  <text x="100" y="1264" class="label" fill="#14532d">Sheet 1 · Summary</text>
-  <text x="100" y="1286" class="note">SOC KPI counters</text>
-  <text x="100" y="1302" class="note">Total alerts · Critical/High/Medium/Low counts</text>
-  <text x="100" y="1318" class="note">Top senders · Top IPs · Campaign list</text>
-
-  <!-- Sheet 2 -->
-  <rect x="545"  y="1240" width="470" height="100" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
-  <text x="565" y="1264" class="label" fill="#1e3a8a">Sheet 2 · Reported Emails</text>
-  <text x="565" y="1286" class="note">Full enriched dataset — all columns from XDR + all enrichment fields</text>
-  <text x="565" y="1302" class="note">Conditional formatting · clickable VirusTotal hyperlinks</text>
-  <text x="565" y="1318" class="note">Colour-coded verdict cells</text>
-
-  <!-- Sheet 3 -->
-  <rect x="1040" y="1240" width="490" height="100" rx="10" fill="#fef9c3" stroke="#facc15" stroke-width="2"/>
-  <text x="1060" y="1264" class="label" fill="#713f12">Sheet 3 · SOC Action View</text>
-  <text x="1060" y="1286" class="note">Full-row colour fill per severity level</text>
-  <text x="1060" y="1302" class="note">Red = Critical/High  ·  Orange = Medium  ·  Yellow = Low</text>
-  <text x="1060" y="1318" class="note">Analyst-facing recommended action column</text>
-
-  <!-- Footer -->
-  <text x="800" y="1385" class="note" text-anchor="middle">Retrieve-User-Reported-Emails-from-XDR.py  ·  github.com/ielboustani_murex/Retrieve-User-Reported-Emails-From-XDR</text>
+<text x="480" y="1432" class="N" text-anchor="middle" fill="#64748b">Retrieve-User-Reported-Emails-from-XDR.py &#xB7; github.com/ielboustani_murex/Retrieve-User-Reported-Emails-From-XDR</text>
 </svg>
