@@ -27,6 +27,12 @@ A Python SOC triage tool that queries Microsoft XDR user-reported email alerts, 
 - `Retreive-User-Reported-Emails-from-XDR.py`: Main tool.
 - `requirements.txt`: Python dependencies.
 
+## Script Workflow Diagram
+
+End-to-end flow of how a reported email is processed, enriched, scored, and exported.
+
+![Script Workflow](docs/script-workflow.svg)
+
 ## Requirements
 
 - Python 3.10+

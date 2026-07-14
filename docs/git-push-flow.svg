@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1400" height="920" viewBox="0 0 1400 920" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Git Push Workflow Diagram</title>
+  <desc id="desc">How local script changes move from VS Code to GitHub with commands and tools used.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#e9f3ff"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font-family: Segoe UI, Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-family: Segoe UI, Arial, sans-serif; font-size: 16px; fill: #cbd5e1; }
+      .stepTitle { font-family: Segoe UI, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .text { font-family: Consolas, 'Courier New', monospace; font-size: 14px; fill: #0f172a; }
+      .small { font-family: Segoe UI, Arial, sans-serif; font-size: 13px; fill: #334155; }
+      .label { font-family: Segoe UI, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .chip { font-family: Segoe UI, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0b3b1f; }
+      .chip2 { font-family: Segoe UI, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #3b0764; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="920" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1400" height="120" fill="url(#header)"/>
+  <text x="50" y="72" class="title">How Your Script Gets Pushed to GitHub</text>
+  <text x="50" y="100" class="subtitle">Tools used: VS Code + PowerShell + Git + GitHub (HTTPS auth)</text>
+
+  <rect x="50" y="160" rx="16" ry="16" width="310" height="160" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="70" y="198" class="stepTitle">1. Edit Files</text>
+  <text x="70" y="224" class="small">Inside VS Code</text>
+  <text x="70" y="250" class="text">Retreive-User-Reported-Emails-</text>
+  <text x="70" y="270" class="text">from-XDR.py, README.md, etc.</text>
+  <rect x="70" y="285" rx="10" ry="10" width="130" height="24" fill="#dcfce7"/>
+  <text x="84" y="302" class="chip">Working Tree</text>
+
+  <rect x="420" y="160" rx="16" ry="16" width="310" height="160" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="440" y="198" class="stepTitle">2. Stage Changes</text>
+  <text x="440" y="224" class="small">Command in terminal</text>
+  <text x="440" y="255" class="text">git add .</text>
+  <rect x="440" y="285" rx="10" ry="10" width="120" height="24" fill="#ede9fe"/>
+  <text x="454" y="302" class="chip2">Staging Area</text>
+
+  <rect x="790" y="160" rx="16" ry="16" width="310" height="160" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="810" y="198" class="stepTitle">3. Commit Locally</text>
+  <text x="810" y="224" class="small">Snapshot in local repository</text>
+  <text x="810" y="255" class="text">git commit -m "Initial commit"</text>
+  <text x="810" y="278" class="small">Creates a commit on branch main</text>
+
+  <rect x="50" y="400" rx="16" ry="16" width="480" height="190" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="70" y="438" class="stepTitle">4. Link Remote Once</text>
+  <text x="70" y="464" class="small">Tell Git where to push</text>
+  <text x="70" y="494" class="text">git remote set-url origin</text>
+  <text x="70" y="516" class="text">https://github.com/ielboustani_murex/</text>
+  <text x="70" y="538" class="text">Retrieve-User-Reported-Emails-From-XDR.git</text>
+  <text x="70" y="566" class="small">(Only needed again if URL changes)</text>
+
+  <rect x="580" y="400" rx="16" ry="16" width="520" height="190" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="438" class="stepTitle">5. Push to GitHub</text>
+  <text x="600" y="464" class="small">Upload commit history to remote</text>
+  <text x="600" y="494" class="text">git push -u origin main</text>
+  <text x="600" y="518" class="small">Browser authentication may appear the first time</text>
+  <text x="600" y="542" class="small">After success: your files are visible on GitHub</text>
+
+  <rect x="50" y="660" rx="16" ry="16" width="1050" height="180" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+  <text x="70" y="700" class="stepTitle">Ongoing Daily Flow</text>
+  <text x="70" y="730" class="text">1) git add .</text>
+  <text x="70" y="754" class="text">2) git commit -m "what changed"</text>
+  <text x="70" y="778" class="text">3) git push</text>
+  <text x="70" y="808" class="small">Tip: run git status before commit/push to verify exactly what is being uploaded.</text>
+
+  <line x1="360" y1="240" x2="415" y2="240" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="730" y1="240" x2="785" y2="240" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="945" y1="325" x2="945" y2="390" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="530" y1="495" x2="575" y2="495" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="1140" y="160" rx="16" ry="16" width="210" height="430" fill="#0b1220" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="1160" y="198" class="label" fill="#bfdbfe">Tools Used</text>
+  <text x="1160" y="232" class="small" fill="#e2e8f0">- VS Code editor</text>
+  <text x="1160" y="258" class="small" fill="#e2e8f0">- PowerShell terminal</text>
+  <text x="1160" y="284" class="small" fill="#e2e8f0">- Git CLI</text>
+  <text x="1160" y="310" class="small" fill="#e2e8f0">- GitHub remote repo</text>
+  <text x="1160" y="336" class="small" fill="#e2e8f0">- Browser auth flow</text>
+
+  <text x="1160" y="388" class="label" fill="#bfdbfe">Key Concepts</text>
+  <text x="1160" y="420" class="small" fill="#e2e8f0">Working tree != staged !=</text>
+  <text x="1160" y="444" class="small" fill="#e2e8f0">committed != pushed</text>
+  <text x="1160" y="476" class="small" fill="#e2e8f0">origin = remote alias</text>
+  <text x="1160" y="500" class="small" fill="#e2e8f0">main = branch name</text>
+  <text x="1160" y="532" class="small" fill="#e2e8f0">-u sets upstream once</text>
+
+  <text x="1150" y="874" class="small" fill="#64748b">Generated for repository documentation</text>
+</svg>
